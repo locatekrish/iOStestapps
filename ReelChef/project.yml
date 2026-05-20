@@ -1,0 +1,61 @@
+name: ReelChef
+options:
+  bundleIdPrefix: com.example.reelchef
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: ""                 # set in Xcode Signing & Capabilities
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+
+targets:
+  ReelChef:
+    type: application
+    platform: iOS
+    sources:
+      - path: ReelChef
+    resources:
+      - path: ReelChef/Assets.xcassets
+    info:
+      path: ReelChef/Info.plist
+    entitlements:
+      path: ReelChef/ReelChef.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.reelchef
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: ReelChef/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ReelChef/ReelChef.entitlements
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "0.1.0"
+    dependencies:
+      - target: ShareExtension
+
+  ShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+      - path: ReelChef/Models/PendingImport.swift
+      - path: ReelChef/Persistence/AppGroup.swift
+      - path: ReelChef/Persistence/PendingImportStore.swift
+    info:
+      path: ShareExtension/Info.plist
+    entitlements:
+      path: ShareExtension/ShareExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.reelchef.ShareExtension
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/ShareExtension.entitlements
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "0.1.0"
